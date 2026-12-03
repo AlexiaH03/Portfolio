@@ -1,0 +1,406 @@
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+  ul {
+    list-style-type: none;
+  }
+
+  font-family: "Yrsa", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+
+  --couleur-papier: #f6efdc; /* couleur des pages */
+  --couleur-couverture: #5a2a22; /* couleur de la tranche visible autour des pages */
+  --couleur-texte: #2b2118; /* couleur du texte sur les pages */
+  --epaisseur-couverture: 14px; /* épaisseur du bord de couverture autour des pages */
+}
+
+/*Typos du H1*/
+.open-sans-asul {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+.asul-regular {
+  font-family: "Asul", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.asul-bold {
+  font-family: "Asul", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+/*Fin typos H1*/
+
+/*Typo du H2*/
+.merienda-H2 {
+  font-family: "Merienda", cursive;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+/*Fin typo du H2*/
+
+/*Typo du h3*/
+h3 {
+  font-family: "Merienda", cursive;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  margin: 0.3em 0;
+}
+/*Fin typo h3*/
+
+/*Typo sous-titre*/
+.sous-titre {
+  font-family: "Merienda", cursive;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: italic;
+  margin: 0.1em 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #fff;
+  /* FAIRE LES RETOUCHES PHOTOSHOP */
+  background-image: url("../images/test.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+img {
+  width: 100%;
+}
+
+/* HEADER */
+
+/* header toujours visible en haut de l'écran */
+.site-header {
+  position: sticky; /* le header reste à sa place normale, puis "colle" en haut dès qu'on scrolle */
+  top: 0; /* il colle exactement au bord haut de la fenêtre */
+  z-index: 100; /* il passe au-dessus du contenu (livres, étagère...) pendant le défilement */
+  padding: 20px 0;
+  border-bottom: 1px solid #ddd;
+  background-color: white;
+  backdrop-filter: blur(
+    0px
+  ); /* flou à 0 au départ : nécessaire pour que la transition vers le flou soit animée */
+  -webkit-backdrop-filter: blur(0px); /* même chose pour Safari */
+  transition:
+    background-color 0.3s ease,
+    backdrop-filter 0.3s ease,
+    -webkit-backdrop-filter 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease; /* passage en douceur entre les deux états */
+}
+
+/* NOUVEAU : état du header une fois qu'il aurait "dû disparaître" (classe ajoutée par le JS) */
+.site-header.transparent {
+  background-color: transparent; /* on voit l'image de fond à travers le header */
+  backdrop-filter: blur(15px); /* même flou que le footer */
+  -webkit-backdrop-filter: blur(15px); /* version Safari */
+  border-bottom-color: transparent; /* la ligne grise disparaît */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* même ombre que le footer */
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #222;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+.lien {
+  position: relative;
+  color: rgb(43, 33, 24); /* Initialement #222 */
+  text-decoration: none;
+  font-size: 20px;
+  transition: color 0.4s;
+}
+
+.lien::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: rgb(101, 0, 142);
+  transform: scaleX(0);
+  transform-origin: bottom left;
+  transition: transform 0.4s ease-out;
+}
+
+.lien:hover {
+  color: rgb(101, 0, 142);
+}
+
+.lien:hover::after {
+  transform: scaleX(1);
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  padding: 120px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #222;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  margin-top: 100px;
+  padding: 40px 0;
+  /* background: #222; */
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  text-align: center;
+}
+
+/* ÉTAGÈRE */
+
+/* La section qui entoure l'étagère : un peu d'air au-dessus et en dessous */
+.mur {
+  padding: 40px 0;
+}
+
+.etagere-wrap {
+  position: relative; /* les enfants en absolute se positionnent par rapport à lui */
+  width: min(
+    1200px,
+    100%
+  ); /* taille d'origine du SVG(711px), on agrandi artificiellement pour que ça prenne la plupart de l'écran */
+  margin: 0 auto; /* centré horizontalement */
+  aspect-ratio: 711.53 / 407.44; /* mêmes proportions que le viewBox du SVG */
+  container-type: inline-size; /* permet d'utiliser l'unité cqw (1cqw = 1 % de la largeur du conteneur) */
+
+  --larg: 711.53;
+  --haut: 407.44;
+}
+
+/* Le conteneur de l'étagère. */
+.etagere {
+  position: absolute; /* NOUVEAU : superposé à l'image */
+  inset: 0;
+}
+
+.etagere-img {
+  position: absolute;
+  inset: 0; /* inset: 0 = top, right, bottom, left à 0 */
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Les décors (bougie, serre-livres) : un calque qui recouvre tout le canevas */
+.etagere .deco {
+  position: absolute;
+  inset: 0; /* top/right/bottom/left à 0 : le calque remplit la boîte */
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* la souris "traverse" ces images pour atteindre les livres */
+}
+
+/* Un livre = un lien/bouton placé exactement sur la zone qu'il occupe dans le dessin.
+   --x, --y, --w, --h (en unités du viewBox) sont définis pour chaque livre plus bas ;
+   on les convertit en pourcentages de l'étagère. */
+.livre {
+  position: absolute;
+  left: calc(var(--x) / var(--larg) * 100%);
+  top: calc(var(--y) / var(--haut) * 100%);
+  width: calc(var(--w) / var(--larg) * 100%);
+  height: calc(var(--h) / var(--haut) * 100%);
+
+  display: block;
+  cursor: pointer; /* curseur "main" : on voit que c'est cliquable */
+  transform-origin: bottom center; /* le livre grossit vers le haut, il reste posé */
+  transition: transform 0.25s ease; /* agrandissement progressif */
+  z-index: 1;
+}
+
+/* L'image du livre est un calque pleine taille (le SVG contient tout le canevas).
+   On la décale en négatif pour que le livre tombe pile dans la boîte du lien. */
+.livre img {
+  display: block;
+
+  position: absolute;
+  width: calc(var(--larg) / var(--w) * 100%);
+  height: auto;
+  left: calc(var(--x) / var(--w) * -100%);
+  top: calc(var(--y) / var(--h) * -100%);
+  pointer-events: none; /* seule la boîte du livre réagit, pas le reste du canevas */
+}
+
+/* Survol à la souris OU focus au clavier (Tab) : le livre grossit légèrement */
+.livre:hover,
+.livre:focus-visible {
+  transform: scale(
+    1.06
+  ); /* +6 % : modifie cette valeur pour grossir plus ou moins */
+  z-index: 2; /* passe devant les livres voisins pendant l'agrandissement */
+}
+
+/* Position et taille de chaque livre dans le canevas (mesurées sur les SVG) */
+.livre-moi {
+  --x: 264.1;
+  --y: 22.7;
+  --w: 65.7;
+  --h: 240.7;
+}
+.livre-realisations {
+  --x: 332.6;
+  --y: 0;
+  --w: 32.5;
+  --h: 263.4;
+}
+.livre-contact {
+  --x: 367.7;
+  --y: 7.8;
+  --w: 49.4;
+  --h: 255;
+}
+.livre-cv {
+  --x: 420.2;
+  --y: 22.6;
+  --w: 72;
+  --h: 240.7;
+}
+
+/* Respecte les personnes qui désactivent les animations dans leur système */
+@media (prefers-reduced-motion: reduce) {
+  .livre {
+    transition: none;
+  }
+}
+
+/* Livre interactif */
+#livre {
+  margin: auto;
+}
+
+.feuille:not(.couverture) {
+  background-color: var(--couleur-papier);
+  color: var(--couleur-texte);
+  /* border-width: var(--epaisseur-couverture); */
+  border-style: solid var(--couleur-couverture);
+  border-width: 14px 0px 14px 14px;
+}
+
+.feuille-content {
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  h2 {
+    text-align: center;
+  }
+  img {
+    display: block; /* supprime l'espace sous l'image */
+    width: 100%;
+    height: auto; /* garde les proportions */
+    border: 1px solid rgba(0, 0, 0, 0.3); /* fin cadre façon photo collée */
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25); /* léger relief */
+  }
+  .etude {
+    display: flex;
+    gap: 1em;
+  }
+}
+
+.langues {
+  display: flex;
+  flex-direction: row;
+  gap: 1em;
+  .droit {
+    text-align: right;
+  }
+}
+
+.couverture {
+  background-color: var(--couleur-couverture);
+  color: var(--couleur-papier);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.navigation {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button {
+  margin: 1%;
+  width: 150px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .site-header .container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .projets-grid {
+    grid-template-columns: 1fr;
+  }
+}

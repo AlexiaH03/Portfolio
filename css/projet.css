@@ -1,0 +1,216 @@
+.container-projet {
+  margin-top: 100px;
+}
+
+/* Crash tests personnels */
+.etagere-img-projet {
+  display: block;
+  width: 30%;
+  height: auto;
+}
+
+.livre-projet {
+  flex: 0 0 auto; /* le livre garde sa largeur : il ne s'étire ni ne s'écrase */
+  width: var(
+    --largeur
+  ); /* largeur calculée par PHP (varie avec le nombre de lignes) */
+  height: var(
+    --hauteur
+  ); /* hauteur calculée par PHP (varie avec la longueur du titre) */
+  box-sizing: border-box; /* padding et bordure sont inclus dans la largeur/hauteur */
+  display: flex; /* sert à centrer le titre dans la tranche */
+  align-items: center; /* centre horizontalement (le texte est vertical) */
+  justify-content: center; /* centre verticalement */
+  padding: 0.8em 0; /* respiration en haut et en bas de la tranche */
+  overflow: hidden; /* un titre trop long est coupé plutôt que de déborder */
+  text-decoration: none; /* supprime le soulignement du lien */
+  color: /*#f5ecd8*/ var(
+    --couleur
+  ); /* couleur du texte : crème, lisible sur les couleurs sombres */
+  background-color: var(
+    --couleur_fond
+  ); /* couleur propre à chaque livre, fournie par PHP */
+  /* dégradé sombre → clair → sombre : donne un effet d'arrondi à la tranche */
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.3),
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(0, 0, 0, 0.25)
+  );
+  border: 1px solid rgba(0, 0, 0, 0.4); /* fin contour pour détacher les livres entre eux */
+  border-radius: 2px 2px 0 0; /* coins du haut légèrement arrondis, bas droit sur la planche */
+  font-size: clamp(
+    8px,
+    1.5cqw,
+    16px
+  ); /* texte proportionnel à l'étagère, entre 8 et 16 px */
+  font-family: Georgia, "Times New Roman", serif; /* police de livre */
+  letter-spacing: 0.04em; /* léger espacement pour la lisibilité sur tranche */
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease; /* animation douce du survol */
+}
+
+.livre-projet:hover,
+.livre-projet:focus-visible {
+  transform: translateY(-6px); /* le livre se soulève légèrement */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.35); /* ombre portée pour renforcer le relief */
+}
+/*Fin des crashs tests persos*/
+
+/* LIVRE OUVERT (page projet) */
+
+/* Réglages centralisés : modifiez ces valeurs pour ajuster tout le livre */
+.livre-ouvert {
+  --couleur-papier: #f6efdc; /* couleur des pages */
+  --couleur-couverture: #5a2a22; /* couleur de la tranche visible autour des pages */
+  --couleur-texte: #2b2118; /* couleur du texte sur les pages */
+  --epaisseur-couverture: 14px; /* épaisseur du bord de couverture autour des pages */
+
+  position: relative; /* repère pour la reliure placée en absolute */
+  /*display: grid; /* place les deux pages côte à côte */
+  grid-template-columns: 1fr 1fr; /* deux colonnes de largeur égale */
+  /*max-width: 1000px; /* le livre ne devient pas trop grand sur grand écran */
+  margin: 0 auto; /* centré horizontalement */
+  /*padding: var(
+    --epaisseur-couverture
+  ); /* crée le cadre de couverture autour des pages */
+  /*background: var(--couleur-couverture); /* la couverture */
+  border-radius: 6px; /* coins légèrement arrondis */
+}
+
+/* Une page (propriétés communes aux deux) */
+.page {
+  padding: 40px 36px; /* marge intérieure du texte */
+  line-height: 1.6; /* texte aéré, plus lisible */
+  min-height: 500px; /* hauteur minimale pour garder l'allure d'un livre */
+
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45); /* Ici et pas sur tout le livre pour ne pas avoir d'ombre pour une page qui n'est pas là */
+
+  h2 {
+    margin-bottom: 2%;
+  }
+}
+
+.page:not(.couverture) {
+  color: var(--couleur-texte);
+  background-color: var(--couleur-papier);
+}
+
+/* Page gauche : dégradé qui s'assombrit vers la reliure (à droite) */
+.page-gauche {
+  background-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0) 80%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  border-radius: 4px 0 0 4px; /* arrondi seulement à l'extérieur */
+}
+
+/* Page droite : dégradé inverse, sombre côté reliure (à gauche) */
+.page-droite {
+  background-image: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0) 80%,
+    rgba(0, 0, 0, 0.18) 100%
+  );
+  border-radius: 0 4px 4px 0;
+  display: flex; /* permet de pousser le lien « retour » en bas */
+  flex-direction: column;
+}
+
+/* Le titre du projet */
+.livre-ouvert h1 {
+  margin: 0 0 20px; /* espace sous le titre */
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* L'image : écrase le "img { width: 100% }" global seulement si besoin */
+.page-gauche img {
+  display: block; /* supprime l'espace sous l'image */
+  width: 100%;
+  height: auto; /* garde les proportions */
+  border: 1px solid rgba(0, 0, 0, 0.3); /* fin cadre façon photo collée */
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25); /* léger relief */
+}
+
+/* Le bouton « Visiter le projet » */
+.lien-projet {
+  align-self: flex-start; /* le bouton garde sa taille au lieu de s'étirer */
+  margin-top: 20px; /* espace au-dessus */
+  padding: 8px 18px;
+  color: var(--couleur-papier);
+  background: var(--couleur-couverture);
+  border-radius: 30px; /* forme arrondie vérifier les pixels btw */
+  text-decoration: none; /* supprime le soulignement */
+}
+
+/* Le lien de retour : poussé tout en bas de la page droite */
+.retour {
+  position: relative;
+  color: rgb(43, 33, 24); /* Initialement #222 */
+  text-decoration: none;
+  transition: color 0.4s;
+  margin-top: auto; /* « auto » absorbe l'espace libre et colle le lien en bas */
+  padding-top: 30px;
+  font-size: 0.9rem;
+  color: var(--couleur-papier);
+}
+
+.retour::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: rgb(100, 96, 186);
+  transform: scaleX(0);
+  transform-origin: bottom left;
+  transition: transform 0.4s ease-out;
+}
+
+.retour:hover {
+  color: rgb(100, 96, 186);
+}
+
+.retour:hover::after {
+  transform: scaleX(1);
+}
+
+/* La reliure : fine ligne sombre au centre du livre */
+.livre-ouvert::before {
+  content: ""; /* obligatoire pour qu'un ::before s'affiche */
+  position: absolute;
+  top: var(--epaisseur-couverture); /* commence en haut des pages */
+  bottom: var(--epaisseur-couverture); /* finit en bas des pages */
+  left: 50%; /* au milieu du livre */
+  width: 4px;
+  transform: translateX(-50%); /* recentre exactement la ligne */
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.05),
+    rgba(0, 0, 0, 0.35)
+  ); /* sombre sur les bords, clair au centre : effet de creux */
+  z-index: 1; /* passe au-dessus des pages */
+  pointer-events: none; /* ne bloque pas les clics */
+}
+
+/* MOBILE : sous 768px, les pages s'empilent (un livre à deux colonnes serait trop étroit) */
+@media (max-width: 768px) {
+  .livre-ouvert {
+    grid-template-columns: 1fr; /* une seule colonne */
+  }
+
+  .livre-ouvert::before {
+    display: none; /* plus de reliure verticale quand les pages sont empilées */
+  }
+
+  .page-gauche,
+  .page-droite {
+    border-radius: 4px; /* arrondi sur tous les coins quand elles sont empilées */
+    min-height: 0; /* pas de hauteur minimale sur mobile */
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="serre-livre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 711.53 407.44">
+  <path d="M596.93,169.82s-.03.01-.04.01c-23.84,7.09-73.05,10.41-73.05,10.41l-12.13.25-16.42.34v-20.85l16.42.31,11.63.22s56.17,3.33,73.6,9.31Z" style="fill: #8c8c8b; stroke: #000100; stroke-miterlimit: 10; stroke-width: .5px;"/>
+  <polyline points="596.93 169.83 596.89 169.83 511.71 169.83 495.28 169.83" style="fill: none; stroke: #000100; stroke-miterlimit: 10; stroke-width: .5px;"/>
+  <rect x="500.24" y="241.65" width="147.38" height="18.74" transform="translate(1147.86 502.05) rotate(-180)" style="fill: #b4b4b4;"/>
+  <rect x="495.28" y="109.49" width="16.42" height="150.91" style="fill: #b4b4b4;"/>
+  <polygon points="511.7 232.07 626.51 232.07 647.62 241.65 511.7 241.65 511.7 232.07" style="fill: #8c8c8b;"/>
+</svg>

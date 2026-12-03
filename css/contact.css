@@ -1,0 +1,109 @@
+* {
+  --couleur-texte: rgba(43, 33, 24, 0.5);
+  --couleur-mise-en-avant-clair: rgb(100, 96, 186);
+  --couleur-mise-en-avant-fonce: rgb(101, 0, 142);
+}
+
+.container-carte {
+  padding: 120px 0;
+}
+
+.carte {
+  padding: 40px 36px; /* marge intérieure du texte */
+  color: var(--couleur-texte);
+  background-color: #f6efdc;
+  font-family:
+    Georgia, "Times New Roman", serif; /* même police de livre que vos tranches */
+  line-height: 1.6; /* texte aéré, plus lisible */
+  min-height: 500px; /* hauteur minimale pour garder l'allure d'un livre */
+
+  /* position: relative; */
+  /* repère pour la reliure placée en absolute */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  max-width: 1000px; /* le livre ne devient pas trop grand sur grand écran */
+  margin: 0 auto; /* centré horizontalement */
+  padding: 14px; /* crée le cadre de couverture autour des pages */
+  /* background: var(--couleur-couverture); */
+  /* la couverture */
+  border-radius: 6px; /* coins légèrement arrondis */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45); /* ombre sous le livre : effet posé sur une table */
+}
+
+.titre-form {
+  color: rgb(
+    43,
+    33,
+    24
+  ); /* C'est la couleur du texte mais sans la valeur alpha */
+  margin-bottom: 20px;
+}
+
+.input-box {
+  position: relative;
+  margin: 20px 0;
+  input,
+  textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 18px;
+    border-bottom: 2px solid var(--couleur-texte); /* Initialement rgba(255, 255, 255, 0.5) */
+    transition: 0.4s;
+  }
+  input:focus,
+  textarea:focus {
+    border-color: var(--couleur-mise-en-avant-clair);
+    box-shadow: 0.5px 15px rgba(100, 96, 186, 0.3); /* Attention c'est le violet clair */
+    color: var(--couleur-mise-en-avant-fonce);
+  }
+
+  span {
+    position: absolute;
+    top: 50%;
+    left: 15%;
+    color: var(--couleur-texte); /* Initialement rgba(255, 255, 255, 0.5) */
+    font-size: 16px;
+    pointer-events: none;
+    transition: 0.4s;
+    transform: translateY(-50%);
+  }
+}
+
+.input-box input:focus + span,
+.input-box textarea:focus + span,
+.input-box input:not(:placeholder-shown) + span,
+.input-box textarea:not(:placeholder-shown) + span {
+  top: 5px;
+  font-size: 12px;
+  color: var(--couleur-mise-en-avant-clair);
+}
+
+.submit-btn {
+  background: linear-gradient(
+    90deg,
+    var(--couleur-mise-en-avant-clair),
+    var(--couleur-mise-en-avant-fonce)
+  );
+  border: none;
+  padding: 12px 30px;
+  border-radius: 25px;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.4s;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(
+    90deg,
+    var(--couleur-mise-en-avant-fonce),
+    var(--couleur-mise-en-avant-clair)
+  );
+  box-shadow: 0 5px 15px var(--couleur-mise-en-avant-fonce);
+}

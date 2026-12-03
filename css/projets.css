@@ -1,0 +1,132 @@
+/* PROJETS */
+
+.projets {
+  padding: 80px 0;
+}
+
+/* NOUVEAU : conteneur de l'étagère (à supprimer si déjà défini ailleurs dans votre CSS) */
+.etagere-wrap-projets {
+  position: relative; /* sert de repère aux éléments positionnés en absolute à l'intérieur */
+  container-type: inline-size; /* permet d'utiliser l'unité cqw (1cqw = 1% de la largeur de l'étagère) */
+}
+
+.etagere-img-projets {
+  display: block; /* supprime l'espace blanc sous une image inline */
+  width: 100%; /* l'étagère occupe toute la largeur disponible */
+  height: auto; /* la hauteur suit le ratio du SVG */
+}
+
+/* ANCIEN CODE du conteneur (conservé en commentaire, remplacé par le bloc ci-dessous) :
+.projets-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+*/
+
+/* NOUVEAU : zone des livres, posée sur la planche de l'étagère */
+.projets-grid {
+  position: absolute; /* superposée à l'image de l'étagère */
+  top: 0; /* collée en haut de l'image */
+  left: 0; /* collée à gauche */
+  right: 0; /* collée à droite */
+  height: 59.8%; /* 243.63 / 407.44 : la planche commence à 59,8 % de la hauteur du SVG */
+  display: flex; /* les livres se placent côte à côte (remplace grid) */
+  align-items: flex-end; /* tous les livres reposent sur la planche, quelle que soit leur hauteur */
+  gap: 0.4%; /* petit espace entre les livres */
+  padding: 0 4%; /* marge gauche et droite pour ne pas coller aux bords */
+}
+
+/* CONSERVÉ : non utilisé dans cette page (remplacé par .livre) mais peut servir ailleurs */
+.projet-card {
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+
+.projet-card img {
+  width: 100%;
+  display: block;
+}
+
+.projet-content {
+  padding: 20px;
+}
+
+.voir-projet {
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid black;
+  padding: 8px;
+  border-radius: 30px;
+  background-color: white;
+  box-shadow: inset -2px 2px 6px;
+}
+
+/* NOUVEAU : un livre */
+.livre-projets {
+  flex: 0 0 auto; /* le livre garde sa largeur : il ne s'étire ni ne s'écrase */
+  width: var(
+    --largeur
+  ); /* largeur calculée par PHP (varie avec le nombre de lignes) */
+  height: var(
+    --hauteur
+  ); /* hauteur calculée par PHP (varie avec la longueur du titre) */
+  box-sizing: border-box; /* padding et bordure sont inclus dans la largeur/hauteur */
+  display: flex; /* sert à centrer le titre dans la tranche */
+  align-items: center; /* centre horizontalement (le texte est vertical) */
+  justify-content: center; /* centre verticalement */
+  padding: 0.8em 0; /* respiration en haut et en bas de la tranche */
+  overflow: hidden; /* un titre trop long est coupé plutôt que de déborder */
+  text-decoration: none; /* supprime le soulignement du lien */
+  color: #f5ecd8; /* couleur du texte : crème, lisible sur les couleurs sombres */
+  background-color: var(
+    --couleur
+  ); /* couleur propre à chaque livre, fournie par PHP */
+  /* dégradé sombre → clair → sombre : donne un effet d'arrondi à la tranche */
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.3),
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(0, 0, 0, 0.25)
+  );
+  border: 1px solid rgba(0, 0, 0, 0.4); /* fin contour pour détacher les livres entre eux */
+  border-radius: 2px 2px 0 0; /* coins du haut légèrement arrondis, bas droit sur la planche */
+  font-size: clamp(
+    8px,
+    1.5cqw,
+    16px
+  ); /* texte proportionnel à l'étagère, entre 8 et 16 px */
+  font-family: Georgia, "Times New Roman", serif; /* police de livre */
+  letter-spacing: 0.04em; /* léger espacement pour la lisibilité sur tranche */
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease; /* animation douce du survol */
+}
+
+/* NOUVEAU : texte vertical */
+.livre-titre {
+  writing-mode: vertical-rl; /* texte lu de haut en bas, comme sur une tranche de livre */
+  max-height: 100%; /* le titre ne dépasse pas la hauteur du livre : il passe à la ligne au-delà */
+  text-align: center; /* centre le texte le long de la tranche */
+  line-height: 1.25; /* espace entre les colonnes de texte quand il y a plusieurs lignes */
+  text-wrap: balance; /* répartit le texte équitablement entre les lignes */
+  overflow-wrap: anywhere; /* coupe un mot trop long au lieu de déborder */
+}
+
+/* NOUVEAU : effet au survol et au clavier */
+.livre-projets:hover,
+.livre-projets:focus-visible {
+  transform: translateY(-6px); /* le livre se soulève légèrement */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.35); /* ombre portée pour renforcer le relief */
+}
+
+/* NOUVEAU : respecte les personnes qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) {
+  .livre-projets {
+    transition: none; /* pas d'animation */
+  }
+}
